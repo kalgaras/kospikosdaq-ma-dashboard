@@ -80,6 +80,13 @@
     }).format(date);
   }
 
+  function buildShareUrl() {
+    const base = (CFG.siteBaseUrl || "").replace(/\/+$/, "");
+    const url = base ? `${base}/` : window.location.href;
+    const joiner = url.includes("?") ? "&" : "?";
+    return `${url}${joiner}utm_source=share&utm_medium=button&utm_campaign=disparity`;
+  }
+
   function wireHeader() {
     const mddTab = $("mddTab");
     const shareBtn = $("shareBtn");
@@ -89,7 +96,7 @@
       mddTab.target = "_blank";
     }
     shareBtn.addEventListener("click", async () => {
-      const url = CFG.shareUrl || window.location.href;
+      const url = buildShareUrl();
       if (navigator.share) {
         try {
           await navigator.share({ title: document.title, url });

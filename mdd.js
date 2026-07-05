@@ -78,6 +78,13 @@
     }).format(date);
   }
 
+  function buildShareUrl() {
+    const base = (CFG.siteBaseUrl || "").replace(/\/+$/, "");
+    const url = base ? `${base}/mdd.html` : window.location.href;
+    const joiner = url.includes("?") ? "&" : "?";
+    return `${url}${joiner}utm_source=share&utm_medium=button&utm_campaign=mdd`;
+  }
+
   function wireHeader() {
     const dispTab = $("dispTab");
     const shareBtn = $("shareBtn");
@@ -87,7 +94,7 @@
     }
 
     shareBtn.addEventListener("click", async () => {
-      const url = CFG.mddShareUrl || window.location.href;
+      const url = buildShareUrl();
       if (navigator.share) {
         try {
           await navigator.share({ title: document.title, url });
