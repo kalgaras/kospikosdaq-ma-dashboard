@@ -20,3 +20,5 @@ This project is ready for GitHub Pages static hosting.
 5. Choose `main` branch and `/ (root)`.
 
 The page can work as a static site, and when online it also tries to refresh data from the configured remote JSON source.
+
+Last deploy retry: 2026-07-05
