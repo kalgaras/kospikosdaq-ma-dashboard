@@ -329,6 +329,21 @@ h3 {
   color: var(--overheat);
 }
 
+.signal-item.watch .signal-pill {
+  background: rgba(229, 139, 26, 0.12);
+  color: var(--caution);
+}
+
+.signal-item.correction .signal-pill {
+  background: rgba(217, 72, 65, 0.12);
+  color: var(--overheat);
+}
+
+.signal-item.breach .signal-pill {
+  background: rgba(88, 28, 135, 0.12);
+  color: #7c3aed;
+}
+
 .signal-title {
   display: block;
   margin-top: 10px;
@@ -475,6 +490,21 @@ h3 {
   color: var(--overheat);
 }
 
+.zone-badge.watch {
+  background: rgba(229, 139, 26, 0.12);
+  color: var(--caution);
+}
+
+.zone-badge.correction {
+  background: rgba(217, 72, 65, 0.12);
+  color: var(--overheat);
+}
+
+.zone-badge.breach {
+  background: rgba(88, 28, 135, 0.12);
+  color: #7c3aed;
+}
+
 .idx-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -529,6 +559,18 @@ h3 {
 
 .g-seg.overheat {
   background: linear-gradient(90deg, #ee7368, #d94841);
+}
+
+.g-seg.watch {
+  background: linear-gradient(90deg, #f4b14c, #e58b1a);
+}
+
+.g-seg.correction {
+  background: linear-gradient(90deg, #ee7368, #d94841);
+}
+
+.g-seg.breach {
+  background: linear-gradient(90deg, #8b5cf6, #6d28d9);
 }
 
 .g-marker {
@@ -597,6 +639,14 @@ h3 {
   background: var(--cooldown);
 }
 
+.swatch.ref-watch {
+  background: var(--caution);
+}
+
+.swatch.ref-breach {
+  background: #7c3aed;
+}
+
 .chart-box {
   height: 440px;
 }
@@ -651,6 +701,18 @@ h3 {
   color: var(--cooldown);
 }
 
+.theory-item.watch h4 {
+  color: var(--caution);
+}
+
+.theory-item.correction h4 {
+  color: var(--overheat);
+}
+
+.theory-item.breach h4 {
+  color: #7c3aed;
+}
+
 .table-wrap {
   overflow: auto;
 }
@@ -694,6 +756,30 @@ td strong {
 
 .zone-text.overheat {
   color: var(--overheat);
+}
+
+.zone-text.watch {
+  color: var(--caution);
+}
+
+.zone-text.correction {
+  color: var(--overheat);
+}
+
+.zone-text.breach {
+  color: #7c3aed;
+}
+
+.dd-big.watch {
+  color: var(--caution);
+}
+
+.dd-big.correction {
+  color: var(--overheat);
+}
+
+.dd-big.breach {
+  color: #7c3aed;
 }
 
 .toast {

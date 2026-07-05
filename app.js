@@ -82,16 +82,11 @@
 
   function wireHeader() {
     const mddTab = $("mddTab");
-    const tgLink = $("tgLink");
     const shareBtn = $("shareBtn");
 
     if (CFG.mddUrl) {
       mddTab.href = CFG.mddUrl;
       mddTab.target = "_blank";
-    }
-    if (CFG.telegramUrl) {
-      tgLink.href = CFG.telegramUrl;
-      tgLink.hidden = false;
     }
     shareBtn.addEventListener("click", async () => {
       const url = CFG.shareUrl || window.location.href;

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>코스피·코스닥 MDD</title>
+  <meta
+    name="description"
+    content="코스피·코스닥 고점 대비 낙폭(MDD)을 세련된 대시보드로 재구성한 추적 페이지"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark">MDD</div>
+          <div>
+            <p class="eyebrow">Market drawdown dashboard</p>
+            <h1>코스피·코스닥 MDD</h1>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <nav class="tabs" aria-label="지표 전환">
+            <span class="tab active" aria-current="page">MDD</span>
+            <a class="tab" id="dispTab" href="#" rel="noopener">50일 이격도</a>
+          </nav>
+          <button class="chip" id="shareBtn" type="button">공유</button>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <section class="hero-copy">
+          <p class="kicker">Egzion-style drawdown tracker</p>
+          <h2>조정의 깊이를 더 직관적으로 보게.</h2>
+          <p class="hero-text">
+            52주 고점 대비 현재 낙폭을 기준으로, 코스피와 코스닥이 정상 구간인지 조정 구간인지
+            빠르게 읽을 수 있게 정리했습니다.
+          </p>
+
+          <div class="hero-meta">
+            <div class="meta-card">
+              <span class="meta-label">업데이트 기준</span>
+              <strong id="updatedAt">불러오는 중…</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">데이터 메모</span>
+              <strong id="dataNote">로딩 중…</strong>
+            </div>
+            <div class="meta-card live-card">
+              <span class="meta-label">준실시간 동기화</span>
+              <strong id="syncStatus">연결 준비 중…</strong>
+              <button class="mini-btn" id="refreshNowBtn" type="button">지금 갱신</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="hero-panel">
+          <p class="panel-label">Quick read</p>
+          <div class="signal-stack" id="signalStack"></div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="stat-grid" id="dualCards"></section>
+
+      <section class="panel gauge-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Current location</p>
+            <h3>현재 낙폭 위치</h3>
+          </div>
+          <p class="panel-note">각 지수의 자기 구간 기준으로 위치를 표시합니다.</p>
+        </div>
+
+        <div class="gauge-wrap">
+          <div class="gauge-track">
+            <div class="g-seg breach"></div>
+            <div class="g-seg correction"></div>
+            <div class="g-seg watch"></div>
+            <div class="g-seg normal"></div>
+          </div>
+
+          <div class="g-marker primary" id="mkKospi" hidden>
+            <span>코스피 <b id="mkKospiV"></b></span>
+          </div>
+          <div class="g-marker secondary" id="mkKosdaq" hidden>
+            <span>코스닥 <b id="mkKosdaqV"></b></span>
+          </div>
+
+          <div class="g-labels">
+            <span>경계</span>
+            <span>조정</span>
+            <span>관심</span>
+            <span>정상</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Trend</p>
+            <h3>고점대비 낙폭(MDD) 추이</h3>
+          </div>
+          <div class="toolbar">
+            <div class="toggle-group" id="seriesToggles" role="group" aria-label="지수 선택">
+              <button class="toggle on" data-key="kospi" type="button">코스피</button>
+              <button class="toggle on" data-key="kosdaq" type="button">코스닥</button>
+            </div>
+            <div class="range-group" id="rangeBtns">
+              <button data-r="60" type="button">3M</button>
+              <button data-r="120" type="button">6M</button>
+              <button data-r="250" class="on" type="button">1Y</button>
+              <button data-r="500" type="button">2Y</button>
+              <button data-r="1250" type="button">5Y</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <span><i class="swatch kospi"></i>코스피</span>
+          <span><i class="swatch kosdaq"></i>코스닥</span>
+          <span><i class="swatch ref-watch"></i>조정 기준</span>
+          <span><i class="swatch ref-breach"></i>경계 기준</span>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="mddChart"></canvas>
+        </div>
+        <p class="chart-hint">휠 확대, 드래그 이동, 더블클릭 초기화가 가능합니다.</p>
+      </section>
+
+      <section class="info-grid">
+        <section class="panel theory-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="section-label">Framework</p>
+              <h3>이그전 MDD 해석법</h3>
+            </div>
+          </div>
+
+          <p class="lead">
+            <b>MDD = (현재가 ÷ 직전 고점 − 1) × 100.</b> 고점 대비 지금 얼마나 빠졌는지를
+            보여주며, 여기서는 52주 고점 대비 낙폭을 기준으로 구간을 해석합니다.
+          </p>
+
+          <div class="theory-list">
+            <article class="theory-item normal">
+              <h4>정상</h4>
+              <p>코스피 0~-5 · 코스닥 0~-9</p>
+              <span>통상 범위</span>
+            </article>
+            <article class="theory-item watch">
+              <h4>관심</h4>
+              <p>코스피 -5~-10 · 코스닥 -9~-14</p>
+              <span>조정 진입 가능</span>
+            </article>
+            <article class="theory-item correction">
+              <h4>조정</h4>
+              <p>코스피 -10~-15 · 코스닥 -14~-20</p>
+              <span>강세장에선 흔한 정상 조정</span>
+            </article>
+            <article class="theory-item breach">
+              <h4>경계</h4>
+              <p>코스피 -15 이하 · 코스닥 -20 이하</p>
+              <span>역사적으로 경기둔화기에 자주 관찰</span>
+            </article>
+          </div>
+
+          <p class="muted">
+            MDD가 조정 구간으로 깊어졌고 50일 이격도도 과열이 해소됐다면, 강세장 정상 조정의
+            분할매수 후보 구간으로 해석할 수 있습니다.
+          </p>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="section-label">Recent log</p>
+              <h3>최근 기록</h3>
+            </div>
+            <p class="panel-note">최신 14개 데이터</p>
+          </div>
+
+          <div class="table-wrap">
+            <table id="histTable">
+              <thead>
+                <tr>
+                  <th>날짜</th>
+                  <th>코스피</th>
+                  <th>구간</th>
+                  <th>코스닥</th>
+                  <th>구간</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <script src="./data/data.js"></script>
+  <script src="./mdd.js" defer></script>
+</body>
+</html>
