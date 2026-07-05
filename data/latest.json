@@ -1,0 +1,69 @@
+{
+  "date": "2026-07-01",
+  "time": "12:00",
+  "type": "intraday",
+  "note": "정규장 중 실시간 현재가 기준 추정치입니다(종가 확정 시 갱신).",
+  "updated_at": "2026-07-01T12:00:00+09:00",
+  "indices": {
+    "kospi": {
+      "key": "kospi",
+      "name": "코스피",
+      "price": 8303.41,
+      "change": -0.0,
+      "change_pct": -0.0,
+      "high_52w": 9114.55,
+      "dd52": -8.9,
+      "ath": 9114.55,
+      "dd_ath": -8.9,
+      "zone": "watch",
+      "zone_label": "관심 (조정 진입 가능)",
+      "ma50": 7791.08,
+      "disparity": 106.58,
+      "prev_disparity": 106.58,
+      "disp_zone": "normal"
+    },
+    "kosdaq": {
+      "key": "kosdaq",
+      "name": "코스닥",
+      "price": 929.35,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "high_52w": 1226.18,
+      "dd52": -24.21,
+      "ath": 1226.18,
+      "dd_ath": -24.21,
+      "zone": "breach",
+      "zone_label": "경계 (경기둔화 가능성)",
+      "ma50": 1079.36,
+      "disparity": 86.1,
+      "prev_disparity": 86.1,
+      "disp_zone": "cooldown"
+    }
+  },
+  "thresholds": {
+    "kospi": {
+      "disp": {
+        "overheat": 130.0,
+        "caution": 120.0,
+        "cooldown": 105.0
+      },
+      "mdd": {
+        "watch": -5.0,
+        "correction": -10.0,
+        "breach": -15.0
+      }
+    },
+    "kosdaq": {
+      "disp": {
+        "overheat": 124.0,
+        "caution": 118.0,
+        "cooldown": 106.0
+      },
+      "mdd": {
+        "watch": -9.0,
+        "correction": -14.0,
+        "breach": -20.0
+      }
+    }
+  }
+}
